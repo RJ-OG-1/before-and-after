@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  .pricing-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+  }
+
+  .pricing-card {
+    width: 300px;
+    background-color: #fff;
+    box-shadow: 0 0 10px #ccc;
+    padding: 20px;
+    text-align: left;
+    border-radius: 8px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .pricing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .pricing-card.popular {
+    border: 2px solid #4285f4;
+    position: relative;
+  }
+
+  .popular-badge {
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    background: #4285f4;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+  }
+
+  .title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .price {
+    font-size: 18px;
+    color: green;
+    margin-bottom: 15px;
+  }
+
+  .features {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 20px;
+  }
+
+  .features li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .features li:last-child {
+    border-bottom: none;
+  }
+
+  .btn {
+    background: #4285f4;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    width: 100%;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+  }
+
+  .btn:hover {
+    background: #3367d6;
+  }
+</style>
+</head>
+<body>
+
+<div class="pricing-cards" id="pricing-container">
+  <!-- Cards will be inserted here by JavaScript -->
+</div>
+
+<script>
+  // Pricing card data
+  const pricingPlans = [
+    {
+      title: "Basic Plan",
+      price: "$9.99/month",
+      features: ["1 GB Storage", "Basic Support", "All Core Features"],
+      isPopular: false
+    },
+    {
+      title: "Pro Plan",
+      price: "$19.99/month",
+      features: ["10 GB Storage", "Priority Support", "All Core Features", "Advanced Analytics"],
+      isPopular: true
+    },
+    {
+      title: "Enterprise Plan",
+      price: "$49.99/month",
+      features: ["Unlimited Storage", "24/7 Support", "All Features", "Dedicated Account Manager", "API Access"],
+      isPopular: false
+    }
+  ];
+
+  // Function to create a pricing card
+  function createPricingCard(plan) {
+    return `
+      <div class="pricing-card ${plan.isPopular ? 'popular' : ''}">
+        ${plan.isPopular ? '<div class="popular-badge">Most Popular</div>' : ''}
+        <h2 class="title">${plan.title}</h2>
+        <p class="price">${plan.price}</p>
+        <ul class="features">
+          ${plan.features.map(feature => `<li>${feature}</li>`).join('')}
+        </ul>
+        <button class="btn">Start Trial</button>
+      </div>
+    `;
+  }
+
+  // Render all pricing cards
+  document.addEventListener('DOMContentLoaded', function() {
+    const container = document.getElementById('pricing-container');
+    container.innerHTML = pricingPlans.map(createPricingCard).join('');
+  });
+</script>
+
+</body>
+</html>
